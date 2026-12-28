@@ -1,0 +1,33 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'../public');
+
+test('Menu Pesanan memiliki tab di konten, Status seragam, klik menu tidak membangun ulang sidebar',async()=>{
+ let renderCount=0,windowScroll=0;
+ const app={set innerHTML(v){this.current=v;renderCount++},get innerHTML(){return this.current}};
+ const buttons=['overview','orders','products','inventory','payments','complaints','reports','notifications','settings'].map(tab=>({dataset:{tab},attrs:{},classList:{toggle(_class,value){this.active=value}},setAttribute(name,value){this.attrs[name]=value},removeAttribute(name){delete this.attrs[name]}}));
+ const sidebar={scrollTop:112,scrollLeft:0,querySelectorAll(){return buttons}};
+ const main={innerHTML:''};
+ const empty={scrollTop:0,scrollLeft:0,style:{},classList:{add(){},remove(){},toggle(){}},dataset:{},getAttribute(){},setAttribute(){}};
+ const location={pathname:'/admin',search:''};
+ const document={querySelector(sel){return sel==='#app'?app:sel==='.bf-admin-side'?sidebar:sel==='.bf-admin-main'?main:empty},getElementById(sel){return sel==='app'?app:empty},querySelectorAll(){return []},addEventListener(){},body:{classList:{add(){},remove(){},toggle(){}}}};
+ const ctx={document,location,console,Date,Intl,URL,URLSearchParams,fetch:async()=>({ok:true,json:async()=>({})}),localStorage:{getItem(key){return key==='bless_cart_v2'?'{}':'[]'},setItem(){},removeItem(){}},history:{pushState(){},replaceState(){}},setTimeout,clearTimeout,setInterval(){},queueMicrotask(){},addEventListener(){},scrollTo(){windowScroll++}};
+ vm.createContext(ctx);
+ for(const file of ['app.js','operations.js','redesign.js','auth-layout.js','final-ui.js','rfq-flow.js','dashboard-ui.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
+ vm.runInContext(`S.authReady=true;S.me={id:1,role:'admin',name:'Administrator BLESS',email:'admin@bless.example'};S.adminTab='overview';S.adminData.overview={orders:{count:0},paid:{amount:0,count:0},pending:{count:0},waiting:{count:0},needs_payment:{count:0},low_stock:{count:0},processing:{count:0},monthly:[],latest_orders:[]};api=async(path)=>path==='/api/admin/rfqs'?{rfqs:[]}:{orders:[]};render()`,ctx);
+ const firstRenderCount=renderCount;
+ const btn={dataset:{action:'admin-tab',tab:'rfqs'}};
+ await vm.runInContext('handleClick',ctx)({target:{closest(query){return query.includes('admin-tab')?btn:null}},preventDefault(){}});
+ assert.equal(renderCount,firstRenderCount,'klik tab tidak boleh membongkar ulang halaman/sidebar');
+ assert.equal(sidebar.scrollTop,112,'posisi scroll sidebar tidak berubah');
+ assert.equal(windowScroll,1,'konten kembali ke awal tanpa animasi');
+ assert.match(main.innerHTML,/class="bf-orders-tabs"/);
+ assert.match(main.innerHTML,/>Status<\/th>/);
+ assert.doesNotMatch(main.innerHTML,/Giliran saat ini/);
+ assert.equal(buttons.filter(b=>b.classList.active).length,1);
+ assert.equal(buttons.find(x=>x.dataset.tab==='orders').classList.active,true);
+});

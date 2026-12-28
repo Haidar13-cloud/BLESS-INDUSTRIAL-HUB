@@ -1,0 +1,36 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..');
+const read=name=>fs.readFileSync(path.join(root,'public',name),'utf8');
+test('v6.5: whole storefront, profile and admin headers stay sticky on scroll',()=>{
+ const css=read('ui-v64.css'),ui=read('final-ui.js'),redesign=read('redesign.js'),html=read('index.html');
+ assert.match(css,/\.bf-header#bl-header\{[\s\S]*?position:sticky!important/);
+ assert.match(css,/\.bf-header \.bf-header-action\{[\s\S]*?position:relative!important/);
+ assert.match(css,/\.bf-header\.bf-header-static#bl-header\{[\s\S]*?position:sticky!important/);
+ assert.match(css,/\.bf-admin-screen \.bf-admin-header\{[\s\S]*?position:sticky!important/);
+ assert.match(css,/\.bf-admin-screen \.bf-admin-avatar\{[\s\S]*?position:relative!important/);
+ assert.doesNotMatch(css,/position:fixed!important/);
+ assert.match(ui,/profilePage=location\.pathname==='\/account'/);
+ assert.match(ui,/bf-header-static/);
+ assert.match(ui,/bf-header-sticky/);
+ assert.match(css,/\.bl-account-sidebar a\.selected[\s\S]*?background:var\(--bless-nav-active\)!important/);
+ assert.match(css,/box-shadow:none!important/);
+ assert.doesNotMatch(ui,/class="bf-admin-store">Lihat Toko/);
+ assert.match(ui,/\['products','Produk','tag'\]/);
+ assert.match(ui,/\['inventory','Stok','inventory'\]/);
+ assert.match(redesign,/settings:'<path d=/);
+ assert.ok(html.includes('ui-v64.js?v=66')&&html.includes('ui-v64.css?v=66'));
+ assert.match(html, /final-ui\.js\?v=\d+/);
+});
+test('v6.4: customer login ke beranda, checkout menyimpan alamat, expiry 24 jam',()=>{
+ const auth=read('auth-layout.js'),checkout=read('checkout-address-v63.js'),server=fs.readFileSync(path.join(root,'server.js'),'utf8');
+ assert.match(auth,/go\('\/'\);/);
+ assert.match(auth,/await blUnifiedLoadCustomer\(\)/);
+ assert.match(checkout,/id="bl-checkout-address-form"/);
+ assert.match(checkout,/\/api\/my\/profile/);
+ assert.match(server,/function expireUnpaidOrders\(/);
+ assert.match(server,/datetime\(created_at,'\+24 hours'\)/);
+ assert.match(server,/cancel_actor='system'/);
+ assert.match(read('prototype-vfinal.js'),/Dibatalkan oleh sistem/);
+});

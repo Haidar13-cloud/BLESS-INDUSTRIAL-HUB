@@ -1,0 +1,22 @@
+/* BLESS v7.1 - transisi saja, tanpa mengubah desain. */
+#app{opacity:0}
+.fx-ready #app{opacity:1;transition:opacity .35s ease-out}
+.fx-ghost{position:fixed;inset:0;z-index:120;overflow:hidden;background:#fff;pointer-events:none}
+.bl-hero{touch-action:pan-y;cursor:grab;user-select:none}
+.bl-hero:active{cursor:grabbing}
+.bl-hero .bl-hero-slide{display:block;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.bl-hero .bl-hero-slide.shown{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
+@keyframes bl-slide-in-next{from{opacity:0;transform:translate3d(40px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes bl-slide-in-prev{from{opacity:0;transform:translate3d(-40px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes bl-hero-text-in{from{opacity:0;transform:translate3d(0,calc(-50% + 14px),0)}to{opacity:1;transform:translate3d(0,-50%,0)}}
+@keyframes bl-hero-media-in{from{opacity:.35;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .bl-hero[data-dir="next"] .bl-hero-slide.shown.is-entering{animation:bl-slide-in-next .55s cubic-bezier(.22,1,.36,1) both}
+ .bl-hero[data-dir="prev"] .bl-hero-slide.shown.is-entering{animation:bl-slide-in-prev .55s cubic-bezier(.22,1,.36,1) both}
+ .bl-hero .bl-hero-slide.shown.is-entering .bl-hero-text{animation:bl-hero-text-in .6s cubic-bezier(.22,1,.36,1) .06s both}
+ .bl-hero .bl-hero-slide.shown.is-entering .bl-hero-art,.bl-hero .bl-hero-slide.shown.is-entering .bl-hero-full{animation:bl-hero-media-in .7s cubic-bezier(.22,1,.36,1) both}
+}
+.toast.show{animation:fx-toast .28s ease-out}
+@keyframes fx-toast{from{opacity:0;transform:translateY(12px)}}
+button,.orange-button,.navy-button,.outline-button,.bl-product-card,.bl-account-sidebar a{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease}
+@media(prefers-reduced-motion:reduce){.fx-ready #app,.bl-hero .bl-hero-slide{transition:none}.bl-hero .bl-hero-slide.shown.is-entering,.bl-hero .bl-hero-slide.shown.is-entering .bl-hero-text,.bl-hero .bl-hero-slide.shown.is-entering .bl-hero-art,.bl-hero .bl-hero-slide.shown.is-entering .bl-hero-full,.toast.show{animation:none}}

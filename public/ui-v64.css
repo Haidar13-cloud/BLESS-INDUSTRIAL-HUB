@@ -1,0 +1,126 @@
+/* BLESS v6.5 — page-specific scroll behavior.
+   Storefront: the WHOLE horizontal header remains sticky, as one unit.
+   Customer profile and administration: the ENTIRE header scrolls away.
+   No floating cart/profile icons on any page. */
+:root{--bless-nav-active:#173858;--bless-nav-ink:#2c3440;--bless-nav-border:#dce4ed}
+html{scroll-padding-top:105px}
+.bf-header,
+.bf-header#bl-header{
+  position:sticky!important;
+  top:8px!important;
+  z-index:90!important;
+  background:rgba(250,252,254,.97)!important;
+  box-shadow:0 5px 22px rgba(18,38,57,.09)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(110%)!important;
+  backdrop-filter:blur(12px) saturate(110%)!important;
+}
+/* All components, including the cart/profile icons, remain IN the header row. */
+.bf-header .bf-header-action{
+  position:relative!important;
+  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  z-index:auto!important;
+  display:grid!important;place-items:center!important;
+  width:43px!important;height:43px!important;
+  background:transparent!important;box-shadow:none!important;
+  border:0!important;border-radius:8px!important;
+  color:#183754!important;
+  transition:color .16s ease,background-color .16s ease!important;
+}
+.bf-header .bf-header-action:hover{background:#eff3f7!important;color:#173858!important}
+.bf-header .bf-header-action:nth-last-child(2),
+.bf-header .bf-header-action:last-child{right:auto!important}
+.bf-header .bf-header-action svg{width:23px;height:23px}
+.bf-header .bf-header-action .bl-cart-count{right:0;top:0}
+/* Customer account: keep header sticky on scroll, matching storefront. */
+.bf-header.bf-header-static,
+.bf-header.bf-header-static#bl-header{
+  position:sticky!important;
+  top:8px!important;
+  z-index:90!important;
+  background:rgba(250,252,254,.97)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(110%)!important;
+  backdrop-filter:blur(12px) saturate(110%)!important;
+  box-shadow:0 5px 22px rgba(18,38,57,.09)!important;
+}
+/* Administration: keep header sticky on scroll so navigation stays visible. */
+.bf-admin-screen .bf-admin-header{
+  position:sticky!important;
+  top:8px!important;
+  z-index:61!important;
+  background:rgba(250,252,254,.96)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+  box-shadow:0 7px 22px rgba(15,39,68,.09)!important;
+}
+.bf-admin-screen .bf-admin-header-actions{margin-left:auto}
+.bf-admin-screen .bf-admin-store{display:none!important}
+.bf-admin-screen .bf-admin-avatar{
+  position:relative!important;
+  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  z-index:auto!important;
+  width:43px!important;height:43px!important;
+  color:#183754!important;background:transparent!important;
+  border:0!important;border-radius:8px!important;box-shadow:none!important;
+  transition:color .16s ease,background-color .16s ease!important;
+}
+.bf-admin-screen .bf-admin-avatar:hover{color:#173858!important;background:#eff3f7!important}
+/* Sticky side navigation below sticky header, with its own scroll. */
+@media(min-width:701px){
+  .bf-admin-screen .bf-admin-side,
+  .bl-account-sidebar{
+    position:sticky!important;top:96px!important;
+    align-self:start!important;max-height:calc(100dvh - 110px)!important;
+    overflow-y:auto!important;overscroll-behavior:contain;
+    scroll-behavior:auto!important;
+  }
+}
+/* Exactly ONE navy active state, shared by customer AND admin (no orange left stripe). */
+.bl-account-sidebar a.selected,
+.bl-account-sidebar a[aria-current="page"],
+.bf-admin-screen .bf-admin-side button.active,
+.bf-admin-screen .bf-admin-side button[aria-current="page"]{
+  color:#fff!important;background:var(--bless-nav-active)!important;
+  border:0!important;border-left:0!important;outline:0!important;
+  box-shadow:none!important;border-radius:8px!important;
+  font-weight:750!important;
+}
+.bl-account-sidebar a.selected *,
+.bl-account-sidebar a[aria-current="page"] *,
+.bf-admin-screen .bf-admin-side button.active *{color:#fff!important}
+.bl-account-sidebar a:not(.selected):not([aria-current="page"]),
+.bf-admin-screen .bf-admin-side button:not(.active):not([aria-current="page"]):not(.bf-account-logout){
+  color:var(--bless-nav-ink)!important;
+  border:0!important;box-shadow:none!important;
+}
+.bl-account-sidebar a:not(.selected):hover,
+.bf-admin-screen .bf-admin-side button:not(.active):not(.bf-account-logout):hover{
+  background:#edf2f6!important;color:#243b52!important;
+}
+.bf-admin-screen .bf-orders-tab.active{
+  color:#fff!important;background:var(--bless-nav-active)!important;
+  border-color:var(--bless-nav-active)!important;box-shadow:none!important;
+}
+.bf-admin-screen .bf-order-subnav button.selected{
+  color:#fff!important;background:var(--bless-nav-active)!important;
+  border:0!important;box-shadow:none!important;
+}
+.bl-account-sidebar a,.bf-admin-screen .bf-admin-side button{
+  transition:background-color .17s ease,color .17s ease!important;
+}
+.bf-admin-screen .bf-admin-side button.active{padding-left:14px!important}
+/* Distinct inventory/product/settings icons use the same outline styling as the rest. */
+.bf-admin-screen .bf-admin-side button svg{flex-shrink:0}
+/* Preserve desktop layout; floating icons never introduce a background chip. */
+@media(max-width:850px){
+  .bf-admin-screen .bf-admin-header{overflow:visible!important}
+  .bf-admin-screen .bf-admin-profile-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .bf-header.bf-header-sticky{top:4px!important}
+  .bf-header .bf-header-action{width:38px!important;height:38px!important}
+  .bf-admin-screen .bf-admin-avatar{width:37px!important;height:37px!important}
+  .bf-admin-screen .bf-admin-side,.bl-account-sidebar{position:relative!important;top:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .bl-account-sidebar a,.bf-admin-screen .bf-admin-side button,.bf-header .bf-header-action,.bf-admin-screen .bf-admin-avatar{transition:none!important}
+}

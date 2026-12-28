@@ -1,0 +1,38 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const ROOT=path.join(__dirname,'..');
+
+test('Admin dan pelanggan berbagi gaya profil, logout tersedia pada sidebar tanpa duplikasi',()=>{
+ let html='';
+ const app={get innerHTML(){return html},set innerHTML(v){html=v}};
+ const location={pathname:'/account',search:'?tab=orders'};
+ const dummy={textContent:'',dataset:{},className:'',classList:{add(){},remove(){},toggle(){}},getAttribute(){return null},setAttribute(){}};
+ const document={getElementById(s){return s==='app'?app:dummy},querySelector(s){return s==='#app'?app:dummy},querySelectorAll(){return []},addEventListener(){},body:{classList:{add(){},remove(){},toggle(){}}}};
+ const ctx={console,document,location,history:{replaceState(_,__,p){const u=new URL(p,'http://test.local');location.pathname=u.pathname;location.search=u.search},pushState(_,__,p){const u=new URL(p,'http://test.local');location.pathname=u.pathname;location.search=u.search}},localStorage:{getItem(k){return k==='bless_cart_v2'?'{}':'[]'},setItem(){},removeItem(){}},URL,URLSearchParams,Date,Intl,fetch:async()=>({ok:true,json:async()=>({})}),setTimeout,clearTimeout,setInterval(){return 1},queueMicrotask(){},addEventListener(){},scrollTo(){}};
+ vm.createContext(ctx);
+ for(const name of ['app.js','operations.js','redesign.js','auth-layout.js','final-ui.js'])vm.runInContext(fs.readFileSync(path.join(ROOT,'public',name),'utf8'),ctx);
+ vm.runInContext("S.authReady=true;S.me={id:2,role:'customer',name:'Nadia Prameswari',email:'pelanggan@majuteknik.example'};S.accountData={orders:[],rfqs:[]};BLS.profileLoadedFor=S.me.email;render()",ctx);
+ assert.match(html,/class="bl-account-sidebar"/);
+ assert.match(html,/class="bl-account-main"/);
+ assert.match(html,/class="bf-account-logout" data-action="logout"/);
+ assert.equal((html.match(/data-action="logout"/g)||[]).length,1,'Pelanggan hanya memiliki satu tombol keluar');
+ assert.match(html,/class="selected" aria-current="page">Pesanan Saya/);
+ location.pathname='/admin';location.search='';
+ vm.runInContext("S.me={id:1,role:'admin',name:'Administrator',email:'admin@bless.example'};S.adminTab='overview';S.adminData.overview={pending:{count:7},waiting:{count:16},needs_payment:{count:4},low_stock:{count:2}};render()",ctx);
+ assert.match(html,/class="admin-screen bf-admin-screen"/);
+ assert.match(html,/class="bf-admin-profile-grid"/);
+ assert.match(html,/class="bl-account-id bf-admin-account-id"/);
+ assert.match(html,/class="admin-main bf-admin-main bl-account-main"/);
+ assert.match(html,/data-action="admin-tab" data-tab="overview" aria-current="page"/);
+ assert.match(html,/class="bf-account-logout" data-action="logout"/);
+ assert.equal((html.match(/data-action="logout"/g)||[]).length,1,'Admin hanya memiliki satu tombol keluar');
+ assert.match(html,/Dashboard Operasional/);
+ assert.match(html,/Laporan/);
+ const css=fs.readFileSync(path.join(ROOT,'public/final-ui.css'),'utf8');
+ assert.match(css,/\.bl-account-sidebar a\.selected\{background:#193858/);
+ assert.match(css,/\.bf-admin-screen \.bf-admin-side button\.active:not\(\.bf-account-logout\)\{background:#193858/);
+});

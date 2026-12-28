@@ -1,0 +1,40 @@
+/* A restrained single-accent design on account and admin navigation. */
+.bl-account-sidebar a.selected,
+.bl-account-sidebar a.selected:focus,
+.bl-account-sidebar a[aria-current="page"],
+.bf-admin-screen .bf-admin-side button.active:not(.bf-account-logout),
+.bf-admin-screen .bf-admin-side button.active[aria-current="page"] {
+  background:#173858!important;
+  color:#fff!important;
+  border:1px solid #173858!important;
+  border-left:1px solid #173858!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+.bl-account-sidebar a.selected *,
+.bf-admin-screen .bf-admin-side button.active *{color:#fff!important}
+.bf-admin-screen .bf-orders-tab.active{background:#173858!important;color:#fff!important;border-color:#173858!important;box-shadow:none!important}
+.bf-admin-screen .bf-order-subnav button.selected{background:#173858!important;color:#fff!important;border-left:0!important;box-shadow:none!important}
+/* Confirm shipping details at checkout and keep a clean visual hierarchy on phone. */
+.bl-delivery-backdrop{position:fixed;inset:0;z-index:600;background:rgba(18,30,44,.49);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.bl-delivery-dialog{background:#fff;color:#20272f;border:1px solid #dbe3ea;width:min(510px,100%);max-height:min(90dvh,720px);overflow:auto;border-radius:12px;box-shadow:0 14px 46px rgba(18,38,58,.18);padding:23px 26px}
+.bl-delivery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bl-delivery-head h2{font-size:22px;line-height:1.27;margin:7px 0 6px;color:#20272f;font-weight:760}
+.bl-delivery-step{color:#d66a18;font-size:10px;letter-spacing:.085em;font-weight:800}
+.bl-delivery-x{background:transparent;border:0;color:#475767;font-size:28px;line-height:1;cursor:pointer;padding:0 3px}
+.bl-delivery-lead{font-size:13px;color:#667481;line-height:1.65;margin:9px 0 18px}
+.bl-delivery-form{display:flex;flex-direction:column;gap:13px}
+.bl-delivery-form label{font-size:12px;color:#37414c;font-weight:750;display:block}
+.bl-delivery-form label span{color:#cb6022}.bl-delivery-form label small{color:#7b858e;font-weight:500}
+.bl-delivery-form input,.bl-delivery-form textarea{font:inherit;font-size:13px;display:block;width:100%;border:1px solid #ccd7e1;border-radius:7px;margin-top:7px;padding:11px 12px;color:#252b31;background:#fff;outline:0;box-sizing:border-box}
+.bl-delivery-form input:focus,.bl-delivery-form textarea:focus{border-color:#386288;box-shadow:0 0 0 2px #e8f0f6}
+.bl-delivery-form textarea{resize:vertical;min-height:95px}
+.bl-delivery-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px}
+.bl-delivery-actions .navy-button,.bl-delivery-actions .outline-button{margin:0;min-height:41px;font-size:13px;padding:10px 17px}
+.bl-delivery-error{font-size:12px;color:#a33829;background:#fff2f0;padding:10px;border-radius:6px}
+.pv-cancel-note{background:#fff7f5;border:1px solid #f0d6d1;border-radius:8px;padding:15px;color:#8f3430;margin:14px 0;line-height:1.6}
+.pv-cancel-note b{display:block;margin-bottom:5px;font-size:14px}
+.pv-cancel-note p{font-size:12px;margin:0 0 7px;color:#5c4040}
+.pv-cancel-note p:last-child{margin-bottom:0}
+@media(max-width:600px){.bl-delivery-backdrop{padding:10px;align-items:center}.bl-delivery-dialog{padding:18px 17px;max-height:94dvh}.bl-delivery-head h2{font-size:20px}.bl-delivery-actions{flex-direction:column-reverse}.bl-delivery-actions button{width:100%}}

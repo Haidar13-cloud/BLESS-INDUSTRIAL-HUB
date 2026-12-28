@@ -1,0 +1,71 @@
+/* BLESS v6.9 — same clean text-only navigation in both account sidebars.
+   Identity/avatar and logout keep their symbols, matching the customer profile. */
+.bf-admin-screen .bf-admin-nav-scroll > button > svg { display: none !important; }
+.bf-admin-screen .bf-admin-nav-scroll > button > span { display: block; }
+
+/* Identical text styles, row geometry, and a single active color. */
+.bl-account-sidebar > a,
+.bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button:not(.bf-account-logout) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  min-height: 42px !important;
+  padding: 11px 12px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  font-weight: 720 !important;
+  text-align: left !important;
+  white-space: normal;
+  color: #2c3440 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease !important;
+}
+.bl-account-sidebar > a:hover:not(.selected),
+.bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button:hover:not(.active) {
+  background: #edf2f6 !important;
+  color: #243b52 !important;
+}
+.bl-account-sidebar > a.selected,
+.bl-account-sidebar > a[aria-current="page"],
+.bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button.active,
+.bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button[aria-current="page"] {
+  background: #173858 !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+  padding: 11px 12px !important;
+  font-weight: 750 !important;
+}
+.bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button.active > span,
+.bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button[aria-current="page"] > span {
+  color: inherit !important;
+}
+/* Keep the independently scrolling admin nav and visible logout untouched. */
+.bf-admin-screen .bf-admin-nav-scroll { align-items: stretch; }
+@media (max-width: 700px) {
+  .bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button:not(.bf-account-logout) {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+  .bl-account-sidebar > a {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-account-sidebar > a,
+  .bf-admin-screen .bf-admin-side .bf-admin-nav-scroll > button { transition: none !important; }
+}

@@ -1,0 +1,29 @@
+BLESS Industrial Hub — bless final
+=================================
+
+1. Buka folder bless-final di VS Code.
+   Harus terlihat package.json dan server.js langsung di folder ini.
+2. Hentikan server BLESS yang lama: Ctrl+C.
+3. VS Code > Terminal > New Terminal.
+4. Ketik: npm.cmd start
+5. Buka: http://localhost:3000
+6. Ikon profil di kanan atas untuk login pelanggan atau admin.
+
+Akun pelanggan (sudah ada riwayat 12 bulan pada database baru):
+   Email    : pelanggan@majuteknik.example
+   Password : BlessPelanggan2026!
+
+Admin awal saat database baru dibuat:
+   Email    : admin@bless.example
+   Password : BlessAdmin2026!
+
+Pastikan versi Node.js minimal 22.13 (cek: node -v).
+Jika perubahan belum terlihat, tutup server lama dan tekan Ctrl+Shift+R.
+
+Jangan salin prompt 'PS C:\...>' ke terminal, ketik perintahnya saja.
+Panduan lengkap dan catatan integrasi ada di README.md.
+
+Riwayat pesanan dan data pelanggan awal adalah data contoh fiktif untuk pengujian, bukan transaksi resmi PT Bless.
+Jika sudah menggunakan database lama, riwayat contoh tidak otomatis ditambahkan agar transaksi Anda aman.
+
+BARU: Dashboard admin menampilkan grafik, tab Pesanan / Pre Order / RFQ & Custom di bagian atas isi halaman. Pemilihan menu mereset scroll konten secara instan tanpa memindahkan posisi sidebar.

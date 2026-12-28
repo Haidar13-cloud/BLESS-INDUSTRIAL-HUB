@@ -1,0 +1,15 @@
+.env
+node_modules/
+*.log
+.DS_Store
+.vscode/
+/uploads/*
+!/uploads/.gitkeep
+/public/assets/uploads/*
+!/public/assets/uploads/.gitkeep
+/db/*.sqlite
+/db/*.sqlite-shm
+/db/*.sqlite-wal
+/db/*.sqlite-journal
+
+/backups/

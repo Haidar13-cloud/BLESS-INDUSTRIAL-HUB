@@ -1,0 +1,59 @@
+/* BLESS 2026: compact header, one search icon, complete customer/admin authentication. */
+.bl-header{background:rgba(14,35,59,.66)}
+.bl-header-inside{grid-template-columns:minmax(180px,224px) 42px minmax(220px,680px) 44px 44px;justify-content:space-between;gap:12px;max-width:1380px;width:calc(100% - 56px)}
+.bl-logo{min-width:0;overflow:visible}.bl-logo img{width:min(100%,214px);height:45px;object-fit:contain;object-position:left center;display:block}
+.bl-home{margin:0;display:grid;place-items:center;min-width:40px;width:40px;max-width:40px;border-radius:8px;flex-shrink:0}
+.bl-search-wrap{width:100%;max-width:680px;min-width:0}
+.bl-search{padding:0 6px 0 17px;gap:5px}.bl-search input{padding:0 3px}.bl-search-enter{flex:0 0 38px;width:38px;height:37px}
+.bl-account-sidebar a.selected,.bl-account-sidebar a[aria-current="page"]{color:#fff!important;background:#143556!important;box-shadow:inset 4px 0 0 #f47713;font-weight:800}
+.bl-account-sidebar a:hover:not(.selected){background:#e8edf4;color:#163354}
+.admin-side button.active{background:#f47713!important;color:#fff!important;border-left:4px solid #ffe3c8!important;padding-left:17px;font-weight:800}
+.admin-side button:hover:not(.active){background:#2b4d71}
+.bl-settings-card .bl-account-edit{display:grid;gap:8px;margin:18px 0 22px;padding:18px;border:1px solid #e1e8ed;border-radius:10px;max-width:520px}
+.bl-settings-card .bl-account-edit label{font-size:13px;font-weight:700;color:#1a324e}
+.bl-settings-card .bl-account-edit input{height:43px;width:100%;border:1px solid #cad5e0;padding:9px 13px;border-radius:7px;font:inherit;background:#fff}
+.bl-settings-card .bl-account-edit button{justify-self:start;border-radius:7px;margin-top:7px}
+/* Real account entry points occupy a full screen rather than a narrow profile panel. */
+.bl-auth-screen{min-height:100vh;display:grid;grid-template-columns:minmax(350px,46%) minmax(0,1fr);background:#fff;color:#122b47}
+.bl-auth-view{background:#fff}.bl-auth-view #app{min-height:100vh}
+.bl-auth-art{position:relative;min-height:100vh;background:#112741;overflow:hidden;padding:40px 52px;color:#fff;display:flex;flex-direction:column}
+.bl-auth-brand{position:relative;z-index:2;display:inline-block;width:215px;max-width:90%}.bl-auth-brand img{width:100%;height:57px;object-fit:contain;object-position:left center}
+.bl-auth-promo{position:relative;z-index:2;margin:auto 0 23%;max-width:510px}
+.bl-auth-promo>span,.bl-auth-eyebrow{font-size:11px;letter-spacing:.14em;font-weight:800;color:#eb8732}
+.bl-auth-promo h1{font-size:clamp(31px,3.8vw,62px);line-height:1.15;letter-spacing:-.045em;margin:19px 0;font-weight:850}
+.bl-auth-promo p{font-size:15px;color:#d7e4f0;line-height:1.8}
+.bl-auth-photo{position:absolute;right:-35%;bottom:-14%;width:118%;height:56%;object-fit:cover;opacity:.44;pointer-events:none;mask-image:linear-gradient(transparent,#000 31%)}
+.bl-auth-main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:100vh;padding:42px clamp(26px,7vw,110px);position:relative}
+.bl-auth-back{position:absolute;top:35px;left:clamp(26px,7vw,110px);color:#405c78;font-weight:700;font-size:13px}
+.bl-auth-back:hover{color:#e96b0c}
+.bl-auth-card{width:100%;max-width:445px;margin:36px auto 30px}
+.bl-auth-card h2{font-size:clamp(28px,2.4vw,36px);font-weight:850;letter-spacing:-.035em;margin:12px 0 8px;color:#142e4a}
+.bl-auth-intro{font-size:14px;line-height:1.6;color:#667a90;margin:0 0 28px}
+.bl-auth-form{display:flex;flex-direction:column;gap:9px}
+.bl-auth-form label{font-size:13px;font-weight:750;color:#1b3551;margin-top:6px}
+.bl-auth-form input{width:100%;min-height:48px;border:1px solid #cbd7e3;border-radius:8px;font:inherit;font-size:14px;padding:10px 14px;outline:none;background:#fff}
+.bl-auth-form input:focus{border-color:#f47713;box-shadow:0 0 0 3px #f4771320}
+.bl-auth-primary{border:0;background:#14365b;color:white;border-radius:8px;min-height:49px;font-size:14px;font-weight:800;cursor:pointer;margin-top:14px}
+.bl-auth-primary:hover{background:#204b78}.bl-auth-primary:disabled{opacity:.55;cursor:wait}
+.bl-auth-separator{height:1px;background:#e7ecf1;margin:25px 0 20px}
+.bl-auth-switch{text-align:center;margin:17px 0 0;color:#627489;font-size:14px}
+.bl-auth-switch a{font-weight:800;color:#e66b10}.bl-auth-bottom{text-align:center;color:#8593a3;font-size:11px;margin:0}
+.bl-auth-loading{min-height:80vh;display:grid;place-items:center;color:#38536e}
+@media(max-width:1160px){.bl-header-inside{grid-template-columns:minmax(154px,193px) 40px minmax(210px,1fr) 40px 40px;gap:9px;width:calc(100% - 32px)}.bl-logo img{width:185px}.bl-search-wrap{max-width:unset}.bl-auth-art{padding:30px}}
+@media(max-width:850px){.bl-header-inside{grid-template-columns:minmax(112px,160px) 35px minmax(135px,1fr) 38px 38px;gap:6px}.bl-logo img{width:150px}.bl-home{min-width:35px;width:35px}.bl-auth-screen{grid-template-columns:1fr}.bl-auth-art{min-height:210px;height:210px;padding:18px 25px}.bl-auth-brand{width:185px}.bl-auth-promo{margin:24px 0 0}.bl-auth-promo h1{font-size:27px;margin:4px 0}.bl-auth-promo p{font-size:12px;margin:0}.bl-auth-photo{width:60%;height:100%;bottom:0;right:0;mask-image:linear-gradient(90deg,transparent,black)}.bl-auth-main{min-height:calc(100vh - 210px);padding:60px 22px 22px;justify-content:flex-start}.bl-auth-back{left:22px;top:22px}.bl-auth-card{margin:15px auto 28px}.bl-auth-bottom{padding:15px 0}}
+@media(max-width:610px){.bl-header-inside{grid-template-columns:37px minmax(0,1fr) 42px 42px;grid-template-rows:42px 50px;gap:1px 6px;height:104px}.bl-logo{grid-column:2;grid-row:1}.bl-logo img{width:155px;height:34px}.bl-home{grid-column:1;grid-row:1;width:35px}.bl-header-icon:nth-last-child(2){grid-column:3;grid-row:1}.bl-header-icon:last-child{grid-column:4;grid-row:1}.bl-search-wrap{grid-column:1/-1;grid-row:2}.bl-auth-art{height:195px;min-height:195px}.bl-auth-promo h1{font-size:24px}.bl-auth-promo p{font-size:11px}.bl-auth-main{min-height:calc(100vh - 195px)}}
+
+/* Consistent brand/promo position for login and register even if the right form is taller. */
+@media (min-width:851px){
+ .bl-auth-screen{align-items:start}
+ .bl-auth-art{position:sticky;top:0;height:100vh;min-height:100vh;align-self:start;box-sizing:border-box}
+ .bl-auth-promo{position:absolute;top:49%;left:52px;right:35px;transform:translateY(-50%);margin:0;max-width:510px}
+ .bl-auth-main{min-height:100vh}
+}
+@media (min-width:851px) and (max-width:1160px){.bl-auth-promo{left:30px;right:25px}}
+@media (max-width:850px){
+ .bl-auth-art{position:relative;top:auto}
+ .bl-auth-promo{margin:24px 0 0;position:relative;transform:none;top:auto;left:auto;right:auto}
+}
+
+/* Satu tombol login untuk akun pelanggan dan admin. */

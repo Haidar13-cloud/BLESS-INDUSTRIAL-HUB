@@ -1,0 +1,100 @@
+/* BLESS v6.6 — Keep admin logout visible at the bottom of the sidebar.
+   The document and administrator header still scroll normally. Only the
+   sidebar's list of destinations can scroll; logout is outside that list. */
+@media (min-width: 701px) {
+  .bf-admin-screen .bf-admin-side {
+    display: flex !important;
+    flex-direction: column !important;
+    position: sticky !important;
+    top: 96px !important;
+    height: min(570px, calc(100dvh - 112px)) !important;
+    min-height: 250px !important;
+    max-height: calc(100dvh - 112px) !important;
+    min-width: 0;
+    overflow: hidden !important;
+    overscroll-behavior: contain;
+    padding: 17px !important;
+  }
+  .bf-admin-screen .bf-admin-account-id {
+    flex-shrink: 0 !important;
+  }
+  .bf-admin-screen .bf-admin-nav-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cad4df transparent;
+    scroll-behavior: auto;
+    padding: 2px 2px 6px 0;
+  }
+  .bf-admin-screen .bf-admin-nav-scroll > button {
+    flex-shrink: 0;
+  }
+  .bf-admin-screen .bf-sidebar-foot {
+    display: block;
+    flex: 0 0 auto;
+    margin: 8px 0 0 !important;
+    padding: 10px 0 0 !important;
+    border-top: 1px solid #dce4ed !important;
+    background: #fbfcfd;
+  }
+  .bf-admin-screen .bf-sidebar-foot .bf-account-logout {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 42px;
+    color: #a73535 !important;
+  }
+}
+@media (max-width: 700px) {
+  .bf-admin-screen .bf-admin-side {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px;
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+  .bf-admin-screen .bf-admin-nav-scroll {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .bf-admin-screen .bf-admin-nav-scroll > button {
+    flex: 0 0 auto;
+    white-space: nowrap !important;
+    width: auto !important;
+  }
+  .bf-admin-screen .bf-sidebar-foot {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0 !important;
+    padding: 0 0 0 8px !important;
+    border-top: 0 !important;
+    border-left: 1px solid #dce4ed !important;
+  }
+  .bf-admin-screen .bf-sidebar-foot .bf-account-logout {
+    display: inline-flex;
+    justify-content: center;
+    min-height: 39px;
+    width: auto;
+    padding: 8px !important;
+    white-space: nowrap;
+  }
+}

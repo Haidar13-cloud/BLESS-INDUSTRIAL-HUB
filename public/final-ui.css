@@ -1,0 +1,168 @@
+/* BLESS Industrial Hub: final unified design — storefront and admin. */
+:root{--bf-ink:#142c47;--bf-navy:#102b48;--bf-orange:#f47712;--bf-pale:#f6f8fb;--bf-line:#dfe6ed;--bf-muted:#6c7d8c}
+html{scroll-padding-top:105px}body{background:white;color:var(--bf-ink)}
+/* One home affordance: original logo. One magnifying glass within one search field. */
+.bf-header{position:sticky;top:8px;z-index:90;width:calc(100% - 24px);margin:8px auto 0;background:rgba(250,252,254,.89);border:1px solid rgba(213,224,235,.82);border-radius:14px;box-shadow:0 10px 28px rgba(9,27,48,.12);backdrop-filter:blur(18px) saturate(110%);-webkit-backdrop-filter:blur(18px) saturate(110%)}
+.bf-header-row{height:72px;width:min(1440px,calc(100% - 42px));margin:auto;display:grid;grid-template-columns:minmax(175px,248px) minmax(210px,1fr) 46px 46px;align-items:center;column-gap:20px}
+.bf-header-brand{min-width:0;display:flex;align-items:center;justify-content:flex-start;height:58px}.bf-header-brand img{display:block;width:min(100%,235px);height:47px;object-fit:contain;object-position:left center}
+.bf-search-wrap{max-width:none;width:100%;min-width:0;position:relative}.bf-search{display:flex;align-items:center;background:#fff;border:1px solid #cbd7e2;border-radius:999px;min-width:0;height:48px;padding:0 9px 0 20px;box-shadow:0 1px 4px #182f4b07;transition:border-color .15s ease,box-shadow .15s ease}.bf-search:focus-within{border-color:#8eaac5;box-shadow:0 0 0 3px rgba(50,105,158,.1)}.bf-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#1b354f;font-size:14px;padding:0;height:100%;font-family:inherit}.bf-search input::placeholder{color:#8191a1}.bf-search input::-webkit-search-cancel-button{cursor:pointer}.bf-search button{border:0;display:grid;place-items:center;color:#23476b;background:transparent;flex:0 0 38px;height:38px;width:38px;border-radius:50%;cursor:pointer}.bf-search button:hover{background:#eef2f7}.bf-search button svg{display:block}
+.bf-header-action{position:relative;width:45px;height:44px;display:grid;place-items:center;color:#163652;border:0;background:transparent;border-radius:10px;cursor:pointer}.bf-header-action:hover{background:#e9eef4;color:var(--bf-navy)}.bf-header-action .bl-cart-count{background:var(--bf-orange);color:#fff;right:0;top:0}
+.bf-search-wrap .bl-search-results{top:calc(100% + 7px);left:0;right:0;max-height:min(430px,60vh);overflow:auto;border:1px solid #d7e1e9;border-radius:16px;box-shadow:0 15px 42px #12253b29;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:91}
+/* Product filters do not scroll the page and never include custom or ready/pre-order as categories. */
+.bl-filterbar.bf-filterbar{justify-content:flex-end;align-items:center}.bf-filterbar .bl-filter{border-radius:9px;min-height:40px;white-space:nowrap}.bf-filterbar .bl-filter.selected{background:var(--bf-orange);border-color:var(--bf-orange);color:white}
+.bl-hero-prev,.bl-hero-next{top:50%!important;transform:translateY(-50%)!important;display:grid!important;place-items:center!important;padding:0!important}.bl-hero-prev svg,.bl-hero-next svg{display:block}
+.bl-product-controls .bl-buy{font-size:12px;font-weight:800;letter-spacing:.005em}.bl-product-controls .bl-buy.bl-preorder{color:var(--bf-navy);border-color:#6c87a2;background:#fff}.bl-product-controls .bl-buy.bl-preorder:hover{background:#f4f7fa}.bl-detail-buy{min-width:145px}
+/* Full Zalora-inspired information footer: partner strip + payment, courier and help. */
+.bf-footer{background:#fff;border-top:1px solid #e5e9ef;margin-top:35px}.bf-footer-inner{width:min(1430px,calc(100% - 66px));margin:auto;padding:33px 0 47px}.bf-foot-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}.bf-foot-heading h2{font-size:18px;font-weight:800;margin:0;color:#142c47}.bf-foot-heading p{font-size:12px;color:#718292;margin:0}.bf-brand-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #e6ebf0;border-bottom:1px solid #e6ebf0}.bf-brand-mark{min-width:0;min-height:112px;padding:15px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-right:1px solid #e7ebf0}.bf-brand-mark:last-child{border-right:0}.bf-brand-mark img{display:block;max-width:100%;width:auto;height:45px;object-fit:contain}.bf-brand-mark small{font-size:10px;color:#8191a1;text-align:center}
+.bf-foot-columns{display:grid;grid-template-columns:1.1fr 1.1fr .9fr 1.05fr;gap:35px;margin-top:35px}.bf-foot-columns section{min-width:0}.bf-foot-columns h3{font-size:15px;font-weight:800;margin:0 0 18px;color:#152f49}.bf-logo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bf-logo-badge{min-height:55px;border:1px solid #e0e5ed;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;padding:9px 11px}.bf-logo-badge img{max-width:100%;width:auto;height:33px;object-fit:contain}.bf-foot-note{font-size:11px;color:#778797;line-height:1.7;margin:12px 0 0}.bf-footer-links{display:grid;gap:11px}.bf-footer-links a,.bf-footer-links span{display:block;font-size:13px;line-height:1.35;color:#3d5269}.bf-footer-links a:hover{color:#e87014;text-decoration:underline}
+.bf-footer-bottom{background:#102943;color:#e4edf6}.bf-footer-bottom-inner{width:min(1430px,calc(100% - 66px));margin:auto;display:flex;gap:27px;align-items:center;padding:26px 0}.bf-footer-bottom img{height:49px;width:235px;max-width:100%;object-fit:contain;object-position:left center;background:#fff;border-radius:6px;padding:5px}.bf-footer-bottom p{font-size:12px;color:#bdcbd8;margin:4px 0 6px}.bf-footer-bottom small{font-size:11px;color:#9eaec0}
+.bf-whatsapp{background:rgba(255,255,255,.97)!important;color:#1c3852!important;border:1px solid #d0ded5!important;border-radius:14px!important}.bf-whatsapp .bl-whatsapp-symbol{background:#f6fff9}
+/* A consistent admin shell, not an old-style dark monolith. */
+.bf-admin-screen{background:#f6f8fb;min-height:100vh;color:#152e49}.bf-admin-header{height:76px;display:flex;align-items:center;gap:22px;padding:0 30px;background:rgba(255,255,255,.98);border-bottom:1px solid #dce4ed;position:sticky;top:0;z-index:61;box-shadow:0 4px 16px #132d4609}.bf-admin-brand{display:block;flex:0 0 214px}.bf-admin-brand img{width:210px;height:49px;object-fit:contain;object-position:left center}.bf-admin-header-info{border-left:1px solid #dce3ec;padding-left:19px;display:grid;line-height:1.4}.bf-admin-header-info span{font-size:11px;color:#7d8c9c}.bf-admin-header-info strong{font-size:14px;color:#1a3553}.bf-admin-header-actions{margin-left:auto;display:flex;align-items:center;gap:19px}.bf-admin-store{font-size:13px;font-weight:750;color:#164a76;padding:11px 16px;border:1px solid #d3dfe9;background:#fff;border-radius:9px}.bf-admin-store:hover{background:#eef4f9}.bf-admin-avatar{width:37px;height:37px;border-radius:50%;background:#f0f4f8;border:1px solid #dbe3eb;display:grid;place-items:center}
+.bf-admin-screen .bf-admin-shell{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:calc(100vh - 76px)}.bf-admin-screen .bf-admin-side{background:#fff;color:#243d57;border-right:1px solid #e1e7ef;padding:27px 12px;display:flex;flex-direction:column;overflow:visible}.bf-sidebar-caption{font-size:10px;letter-spacing:.12em;font-weight:850;color:#9aa8b5;margin:0 12px 15px}.bf-admin-screen .bf-admin-side button{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:9px;border-left:0!important;background:transparent;color:#34516c;font-size:13px;font-weight:700;line-height:1.2;text-align:left;white-space:nowrap;min-height:44px;padding:11px 14px;margin:2px 0;cursor:pointer}.bf-admin-side button svg{flex:none}.bf-admin-screen .bf-admin-side button.active{background:#fff1e6!important;color:#d85f0d!important;box-shadow:inset 3px 0 0 #f47713;border-left:0!important;padding-left:14px!important;font-weight:800}.bf-admin-screen .bf-admin-side button:hover:not(.active){background:#edf3f9;color:#193d61}.bf-sidebar-foot{border-top:1px solid #e9edf1;padding-top:13px;margin-top:13px}.bf-admin-screen .bf-admin-main{padding:32px clamp(18px,3.3vw,54px) 55px;min-width:0}.bf-admin-eyebrow{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#ed6c11;margin-bottom:8px}.bf-admin-screen .admin-main h1{font-size:26px;font-weight:850;line-height:1.25;margin:0 0 6px}.bf-admin-screen .admin-main .subtitle{font-size:13px;color:#667a8c;margin:0 0 23px}.bf-admin-screen .stat-grid{gap:16px;margin-bottom:22px}.bf-admin-screen .stat-card{border:1px solid #e0e7ee;border-radius:12px;padding:22px;background:white;box-shadow:0 3px 16px #0d2e4b08;position:relative;overflow:hidden}.bf-admin-screen .stat-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#f47713}.bf-admin-screen .stat-card small{font-size:12px;font-weight:750;margin-bottom:15px;color:#718296}.bf-admin-screen .stat-card strong{font-size:30px;color:#17324e}.bf-admin-screen .admin-panel,.bf-admin-screen .ops-card{border:1px solid #e1e8ef;border-radius:13px;background:#fff;padding:23px;box-shadow:0 3px 15px #0e31480a}.bf-admin-screen .data-table thead{background:#f3f6f9}.bf-admin-screen .data-table th{font-size:11px;color:#65798d;font-weight:750;padding:14px}.bf-admin-screen .data-table td{font-size:12px;padding:14px}.bf-admin-screen input,.bf-admin-screen select,.bf-admin-screen textarea{border-radius:8px}.bf-admin-screen .outline-button,.bf-admin-screen .mini-button{border-radius:8px}.bf-admin-screen button:focus-visible,.bf-search button:focus-visible,.bf-header-action:focus-visible{outline:3px solid #f9b66d;outline-offset:2px}
+@media(max-width:1100px){.bf-header-row{width:calc(100% - 28px);grid-template-columns:minmax(150px,204px) minmax(170px,1fr) 42px 42px;column-gap:10px}.bf-header-brand img{height:44px}.bf-foot-columns{gap:20px}.bf-footer-inner,.bf-footer-bottom-inner{width:calc(100% - 42px)}}
+@media(max-width:850px){.bf-foot-columns{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:29px}.bf-brand-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.bf-brand-mark:nth-child(3){border-right:0}.bf-brand-mark:nth-child(n+4){border-top:1px solid #e7ebf0}.bf-admin-screen .bf-admin-shell{grid-template-columns:1fr}.bf-admin-screen .bf-admin-side{display:flex;flex-direction:row;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid #e1e7ef;gap:5px}.bf-admin-screen .bf-admin-side button{width:auto;min-width:max-content;display:inline-flex;margin:0;padding:10px 13px}.bf-admin-screen .bf-admin-side .bf-sidebar-caption{display:none}.bf-sidebar-foot{margin:0 0 0 auto;padding:0;border-top:0}.bf-admin-screen .bf-admin-main{padding:25px 16px 42px}.bf-admin-screen .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.bf-header{top:4px;margin:4px auto 0;width:calc(100% - 12px);border-radius:12px}.bf-header-row{height:105px;grid-template-columns:minmax(0,1fr) 44px 44px;grid-template-rows:42px 53px;gap:1px 7px;width:calc(100% - 22px)}.bf-header-brand{grid-column:1;grid-row:1}.bf-header-brand img{width:185px;height:37px}.bf-header-action:nth-last-child(2){grid-column:2;grid-row:1}.bf-header-action:last-child{grid-column:3;grid-row:1}.bf-search-wrap{grid-column:1/-1;grid-row:2;max-width:none}.bf-search{height:44px;padding-left:15px}.bf-search input{font-size:12px}.bf-search-wrap .bl-search-results{top:calc(100% + 3px)}.bf-foot-heading{display:block}.bf-foot-heading p{margin-top:6px}.bf-brand-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.bf-brand-mark{min-height:88px;padding:9px}.bf-brand-mark img{height:35px}.bf-brand-mark:nth-child(3){border-right:1px solid #e7ebf0}.bf-brand-mark:nth-child(4){border-right:0}.bf-foot-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 15px}.bf-foot-columns h3{font-size:13px;margin-bottom:12px}.bf-logo-grid{gap:6px}.bf-logo-badge{padding:7px;min-height:47px}.bf-logo-badge img{height:25px}.bf-foot-note,.bf-footer-links a,.bf-footer-links span{font-size:11px}.bf-footer-inner,.bf-footer-bottom-inner{width:calc(100% - 30px)}.bf-footer-bottom-inner{flex-direction:column;align-items:flex-start;gap:12px;padding:24px 0}.bf-footer-bottom img{width:185px;height:40px}.bf-admin-header{padding:0 13px;height:63px;gap:8px}.bf-admin-brand{flex:0 0 145px}.bf-admin-brand img{width:145px;height:42px}.bf-admin-header-info{display:none}.bf-admin-store{font-size:11px;padding:9px 10px}.bf-admin-header-actions{gap:7px}.bf-admin-avatar{width:30px;height:30px}.bf-admin-screen .bf-admin-shell{min-height:calc(100vh - 63px)}.bf-admin-screen .admin-main h1{font-size:22px}.bf-admin-screen .stat-card{padding:16px}.bf-admin-screen .stat-card strong{font-size:23px}.bf-admin-screen .stat-card small{font-size:10px}.bl-product-controls .bl-buy{font-size:11px}}
+@media(max-width:365px){.bf-header-brand img{width:155px}.bf-foot-columns{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.bf-header,.bf-search,.bf-header-action{transition:none!important}}
+
+/* Account alignment: customer profile and administrator use the SAME side navigation and content card language. */
+.bl-account-sidebar a.selected{background:#193858;color:#fff;box-shadow:none;border-left:0}
+.bl-account-sidebar a:hover:not(.selected){background:#eaf0f6;color:#203f5e}
+.bf-account-logout-wrap{margin-top:15px;padding-top:12px;border-top:1px solid #dce5ed}
+.bf-account-logout{border:0;background:transparent;border-radius:8px;color:#b33232;display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:10px 12px;font-size:13px;font-weight:750;text-align:left;cursor:pointer}
+.bf-account-logout:hover{background:#fff0ee;color:#a52b2b}
+.bf-account-logout:focus-visible{outline:3px solid #f7ad73;outline-offset:2px}
+/* Same outer gutters, typography and profile panels for both roles. */
+.bf-admin-screen{background:#fff;min-height:100vh}
+.bf-admin-screen .bf-admin-header{height:74px;width:calc(100% - 24px);margin:8px auto 0;position:sticky;top:8px;border-radius:14px;border:1px solid #d9e3ec;background:rgba(250,252,254,.94);box-shadow:0 7px 22px rgba(15,39,68,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:0 28px}
+.bf-admin-screen .bf-admin-brand{flex:0 1 236px;min-width:150px}
+.bf-admin-screen .bf-admin-brand img{width:min(100%,232px);height:48px}
+.bf-admin-screen .bf-admin-header-info{border-left:1px solid #d5dfe8;padding-left:22px}
+.bf-admin-screen .bf-admin-avatar{cursor:pointer;color:#163652}
+.bf-admin-screen .bf-admin-avatar:hover{background:#e9eef4}
+.bf-admin-screen .bf-admin-shell{display:block;min-height:0;width:min(1430px,calc(100% - 56px));margin:0 auto;padding:16px 0 65px}
+.bf-admin-page-heading{margin:0 0 18px}.bf-admin-page-heading h1{font-size:27px;margin:0 0 5px;color:#18334e;font-weight:850}.bf-admin-page-heading p{font-size:13px;color:#708295;margin:0}
+.bf-admin-profile-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:27px;align-items:start;min-width:0}
+.bf-admin-screen .bf-admin-side{background:#f7f9fb;border:1px solid #dfe6ed;border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:3px;align-self:start;color:#344961;min-width:0;overflow:visible}
+.bf-admin-screen .bf-admin-account-id{padding:0 0 16px;margin-bottom:8px;border-bottom:1px solid #dce5ed}
+.bf-admin-screen .bf-admin-side button:not(.bf-account-logout){display:flex;gap:10px;align-items:center;min-height:42px;padding:11px 12px;margin:0;border-radius:8px;border:0!important;box-shadow:none;background:transparent;color:#344961;font-size:13px;font-weight:720;white-space:normal;text-align:left;line-height:1.35}
+.bf-admin-screen .bf-admin-side button.active:not(.bf-account-logout){background:#193858!important;color:#fff!important;box-shadow:inset 3px 0 0 #f47713!important;padding-left:12px!important;border:0!important;font-weight:800}
+.bf-admin-screen .bf-admin-side button:hover:not(.active):not(.bf-account-logout){background:#eaf0f6;color:#203f5e}
+.bf-admin-screen .bf-sidebar-foot{margin-top:15px;border-top:1px solid #dce5ed;padding-top:12px}
+.bf-admin-screen .bf-sidebar-foot button.bf-account-logout{display:flex;gap:10px;background:transparent;color:#b33232;min-height:42px;margin:0;padding:10px 12px;border-radius:8px;box-shadow:none;white-space:normal}
+.bf-admin-screen .bf-sidebar-foot button.bf-account-logout:hover{background:#fff0ee;color:#a52b2b}
+.bf-admin-screen .bf-admin-main{background:#fff;border:1px solid #dfe6ed;border-radius:12px;min-height:430px;padding:27px;box-shadow:none;min-width:0}
+.bf-admin-screen .admin-main h1{font-size:22px;font-weight:800;line-height:1.3;margin:0 0 7px}
+.bf-admin-screen .stat-card{box-shadow:none;border:1px solid #dfe6ed;padding:18px;border-radius:10px}
+.bf-admin-screen .admin-panel,.bf-admin-screen .ops-card{box-shadow:none;border-radius:10px;padding:18px}
+.bf-admin-screen .bf-admin-main .ops-actions{flex-wrap:wrap}
+.bf-admin-screen .bf-admin-main .data-table{width:100%}
+@media(max-width:1020px){.bf-admin-profile-grid{grid-template-columns:220px minmax(0,1fr);gap:17px}.bf-admin-screen .bf-admin-main{padding:20px}.bf-admin-screen .bf-admin-shell{width:calc(100% - 34px)}}
+@media(max-width:700px){.bf-admin-screen .bf-admin-header{width:calc(100% - 14px);padding:0 12px;gap:8px;height:68px}.bf-admin-screen .bf-admin-brand{flex:0 1 153px}.bf-admin-screen .bf-admin-brand img{height:40px}.bf-admin-screen .bf-admin-header-info{display:none}.bf-admin-screen .bf-admin-store{font-size:11px;padding:9px 11px}.bf-admin-screen .bf-admin-header-actions{gap:8px}.bf-admin-screen .bf-admin-shell{width:calc(100% - 26px);padding-top:16px}.bf-admin-profile-grid{grid-template-columns:1fr;gap:14px}.bf-admin-screen .bf-admin-side{flex-direction:row;overflow-x:auto;align-items:center;gap:5px;padding:10px;border-radius:11px}.bf-admin-screen .bf-admin-account-id{display:none}.bf-admin-screen .bf-admin-side button:not(.bf-account-logout){width:auto;flex:none;white-space:nowrap;min-height:39px}.bf-admin-screen .bf-sidebar-foot{flex:none;border-top:0;border-left:1px solid #dce5ed;margin:0 0 0 6px;padding:0 0 0 8px}.bf-admin-screen .bf-admin-main{padding:18px}.bf-admin-page-heading h1{font-size:23px}.bl-account-sidebar .bf-account-logout-wrap{flex:none;border-top:0;border-left:1px solid #dce5ed;padding:0 0 0 8px;margin:0 0 0 8px}.bl-account-sidebar .bf-account-logout{white-space:nowrap}}
+
+/* Modal improvements: close always accessible while scrolling long product forms. */
+.modal-backdrop{z-index:150;overscroll-behavior:contain}
+.modal-backdrop .modal-box{width:min(710px,calc(100vw - 28px));max-height:min(88dvh,900px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;position:relative;padding:23px 24px 27px;border-radius:13px;border:1px solid #dfe6ed;box-shadow:0 24px 75px #10284435}
+.modal-backdrop .modal-close{position:sticky!important;right:0;top:0;float:right;z-index:20;display:grid;place-items:center;width:40px;height:40px;line-height:1;cursor:pointer;margin:-8px -8px 0 8px;border-radius:9px;background:#fff!important;border:1px solid #d9e3ec!important;box-shadow:0 2px 9px #122a4318;color:#203b55;font-size:25px}
+.modal-backdrop .modal-close:hover{background:#f2f5f8!important;color:#c84e1b}
+.modal-backdrop .modal-box > h2{padding-right:44px;min-height:42px;line-height:1.5}
+.bf-form-feedback:not([hidden]){display:block;background:#fff0ed;border:1px solid #f3bdb1;border-radius:8px;padding:11px 13px;margin-top:14px;font-size:13px;font-weight:650;color:#a92b28}
+.modal-backdrop .admin-editor{row-gap:16px}
+.modal-backdrop .admin-editor input,.modal-backdrop .admin-editor select,.modal-backdrop .admin-editor textarea{font-size:13px;min-height:42px}
+.modal-backdrop .admin-editor textarea{min-height:90px}
+.modal-backdrop #product-edit-form button[type=submit]{min-height:44px;position:sticky;bottom:0;z-index:10;box-shadow:0 5px 14px #102b4433}
+@media(max-width:640px){.modal-backdrop{padding:8px}.modal-backdrop .modal-box{max-height:calc(100dvh - 16px);padding:17px}.modal-backdrop .admin-editor{grid-template-columns:1fr}.modal-backdrop .admin-editor .span2{grid-column:auto}}
+
+/* WhatsApp: compact caption + separate green circular icon, not a solid-green rectangle. */
+.bl-whatsapp-float.bf-whatsapp{display:flex!important;align-items:center!important;gap:10px!important;position:fixed;right:22px;bottom:20px;z-index:70;min-width:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-decoration:none;color:#22364a!important}
+.bf-whatsapp .bf-wa-caption{display:block;padding:12px 15px;background:#f6f8fb;border:1px solid #e9eef3;border-radius:7px;box-shadow:0 4px 18px rgba(20,43,64,.08);font-size:12px;line-height:1.45;color:#2e4359;max-width:160px}
+.bf-whatsapp .bf-wa-caption b{font-weight:800;color:#1f3b56}
+.bf-whatsapp .bl-whatsapp-symbol{display:grid;place-items:center;flex:0 0 56px;width:56px;height:56px;padding:0!important;border:0!important;border-radius:50%!important;background:#21bd56!important;color:white!important;box-shadow:0 6px 18px #15452d38}
+.bf-whatsapp .bl-whatsapp-symbol svg{width:30px;height:30px}
+.bf-whatsapp:hover .bl-whatsapp-symbol{background:#169d47!important}
+@media(max-width:610px){.bl-whatsapp-float.bf-whatsapp{right:12px;bottom:15px;gap:7px!important}.bf-whatsapp .bl-whatsapp-symbol{width:51px;height:51px;flex-basis:51px}.bf-whatsapp .bf-wa-caption{font-size:11px;padding:9px 11px;max-width:133px}}
+/* Product editor: title and X scroll as a single sticky header. */
+.modal-backdrop .modal-box.bl-editor-modal{padding:0!important;overflow-y:auto;scrollbar-gutter:stable;max-height:min(88dvh,900px)}
+.modal-backdrop .bl-editor-modal-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border-bottom:1px solid #e8edf2;padding:19px 24px 17px;min-height:72px}
+.modal-backdrop .bl-editor-modal-header h2{padding:0;min-height:0;margin:0;font-size:21px;line-height:1.3;color:#17324f}
+.modal-backdrop .bl-editor-modal-header .modal-close{position:static!important;float:none!important;display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;line-height:1;margin:0!important;padding:0;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;font-size:27px;color:#405b77;cursor:pointer}
+.modal-backdrop .bl-editor-modal-header .modal-close:hover{color:#dc5914;background:transparent!important}
+.modal-backdrop .bl-editor-modal-header .modal-close:focus-visible{outline:2px solid #f47713;outline-offset:2px}
+.modal-backdrop .bl-editor-modal #product-edit-form{padding:21px 24px 25px}
+@media(max-width:640px){.modal-backdrop .bl-editor-modal-header{padding:15px 17px}.modal-backdrop .bl-editor-modal #product-edit-form{padding:16px 17px 24px}}
+
+/* Admin sidebar remains visible while the document scrolls; its own content may scroll. */
+@media (min-width:701px){
+ .bf-admin-screen .bf-admin-profile-grid{align-items:start;overflow:visible}
+ .bf-admin-screen .bf-admin-side{
+  position:sticky;top:98px;z-index:35;
+  max-height:calc(100dvh - 112px);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9d6e2 transparent;
+ }
+}
+@media (max-width:700px){
+ .bf-admin-screen .bf-admin-side{position:sticky;top:81px;z-index:35;max-height:none;overflow-x:auto;overflow-y:hidden;box-shadow:0 4px 14px #17385812}
+}
+/* Explicit complaint case history and resolution actions. */
+.ops-complaint-modal{padding:0!important;overflow:auto;max-height:min(88dvh,900px)}
+.ops-complaint-modal .ops-complaint-head{position:sticky;top:0;z-index:31;background:white;display:flex;align-items:start;justify-content:space-between;gap:16px;padding:20px 24px 14px;border-bottom:1px solid #e2e8ee}
+.ops-complaint-head h2{margin:0 0 5px;font-size:21px;color:#17324f}
+.ops-complaint-head .modal-close{position:static!important;float:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;margin:0!important;padding:0;width:32px;height:32px;flex:0 0 32px;line-height:1;cursor:pointer;color:#39536d;font-size:27px}
+.ops-complaint-modal .ops-complaint-body{padding:22px 24px 26px}
+.ops-complaint-status{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ops-complaint-history{padding:18px 0;border-bottom:1px solid #e3eaf0;overflow-wrap:anywhere}
+.ops-complaint-history:last-child{border-bottom:0}
+.ops-complaint-thread{border-left:2px solid #dce7f1;padding-left:12px;margin:13px 0}
+.ops-complaint-thread .ops-message{overflow-wrap:anywhere}
+.ops-complaint-modal .ops-form textarea{min-height:94px}
+.ops-complaint-modal .ops-actions{flex-direction:row;align-items:center}
+.ops-complaint-modal .ops-actions button{width:auto;min-height:43px}
+.ops-complaint-closed{padding:12px 15px;background:#edf7f1;border:1px solid #d3e8db;border-radius:8px;color:#24563e;font-size:13px;margin:15px 0}
+@media(max-width:620px){.ops-complaint-modal .ops-complaint-head{padding:17px}.ops-complaint-modal .ops-complaint-body{padding:17px}.ops-complaint-modal .ops-actions{flex-direction:column;align-items:stretch}.ops-complaint-modal .ops-actions button{width:100%}}
+
+
+/* v60 final polish: compact header on profile-style pages and single-color admin states. */
+.bf-header-row-compact{grid-template-columns:minmax(175px,248px) minmax(0,1fr) 46px 46px}
+.bf-header-spacer{min-height:1px}
+.bf-admin-screen .bf-admin-side button.active:not(.bf-account-logout){background:#173858!important;color:#fff!important;border:1px solid #173858!important;box-shadow:none!important;padding-left:14px!important}
+.bf-admin-screen .bf-orders-tab.active{background:#173858!important;border-color:#173858!important;color:#fff!important;box-shadow:none!important}
+@media(max-width:1100px){.bf-header-row-compact{grid-template-columns:minmax(150px,204px) minmax(0,1fr) 42px 42px}}
+@media(max-width:610px){.bf-header-row-compact{height:52px;grid-template-columns:minmax(0,1fr) 44px 44px;grid-template-rows:52px}.bf-header-row-compact .bf-header-brand{grid-column:1;grid-row:1}.bf-header-row-compact .bf-header-spacer{display:none}.bf-header-row-compact .bf-header-action:nth-last-child(2){grid-column:2;grid-row:1}.bf-header-row-compact .bf-header-action:last-child{grid-column:3;grid-row:1}}
+
+.bf-header-static{position:relative;top:auto}.bf-header-sticky{position:sticky}.bf-admin-screen .bf-admin-header{position:relative!important;top:auto!important}.bf-admin-screen .bf-admin-shell{min-height:auto}
+
+/* Bagian bawah toko */
+.ft ul{margin:0;padding:0;list-style:none}
+.ft .bf-footer-inner{padding:40px 0 48px}
+.ft-brands{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px 64px;padding-bottom:40px;border-bottom:1px solid #e3e8ed}
+.ft-brands h2{margin:0;font-size:20px;font-weight:700;color:#142c47}
+.ft-brands ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.ft-brands li{display:grid;place-items:center;height:72px}
+.ft-brands img{height:64px;width:auto;max-width:100%}
+.ft-brands span{font-size:28px;font-weight:700;color:#173858}
+.ft-columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) minmax(0,.75fr) minmax(0,1.6fr);gap:40px 56px;padding-top:40px}
+.ft-columns h3{margin:0 0 16px;font-size:15px;line-height:24px;font-weight:700;color:#142c47}
+.ft-company img{display:block;width:232px;max-width:100%;height:auto;margin-bottom:16px}
+.ft-company address{max-width:280px;margin-bottom:12px;font-style:normal;font-size:14px;line-height:1.6;color:#4a5c6d}
+.ft-links{display:grid;justify-items:start;gap:12px}
+.ft-company .ft-links{gap:8px}
+.ft-links a{font-size:14px;line-height:20px;color:#33475a;overflow-wrap:anywhere}
+.ft-links a:hover{color:#c9590c;text-decoration:underline}
+.ft-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ft-logos+h3{margin-top:28px}
+.ft-logos li{display:grid;place-items:center;height:56px;padding:0 12px;border:1px solid #e0e6eb;border-radius:8px;background:#fff}
+.ft-logos img{display:block;max-width:100%;max-height:28px;width:auto;height:28px;object-fit:contain}
+.ft-logos span{font-size:14px;font-weight:700;color:#173858;text-align:center;line-height:1.2}
+.ft-bottom{background:#102943;color:#c5d1dc;font-size:13px}
+.ft-bottom>div{display:flex;gap:8px 24px;flex-wrap:wrap;width:min(1430px,calc(100% - 66px));margin:auto;padding:20px 0}
+.ft-bottom a{color:#fff}.ft-bottom a:hover{text-decoration:underline}
+@media(max-width:1180px){.ft-columns{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-partners{grid-column:1/-1}}
+@media(max-width:760px){
+.ft-brands{grid-template-columns:minmax(0,1fr);padding-bottom:28px}
+.ft-brands li{height:56px}.ft-brands img{height:44px}.ft-brands span{font-size:18px}
+.ft-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;padding-top:28px}.ft-company{grid-column:1/-1}
+.ft-logos li{height:48px;padding:0 8px}.ft-logos img{height:22px}.ft-logos span{font-size:12px}
+.ft-bottom>div{width:calc(100% - 30px);padding:20px 0 88px}
+}
+.ft-logos li:has(b){display:flex;align-items:center;justify-content:center;gap:6px}.ft-logos b{font-size:20px;font-weight:800;color:#006885;line-height:1}.ft-logos li:has(b) img{height:22px}
